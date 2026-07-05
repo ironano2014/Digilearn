@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>English — Grammar & Vocabulary (Assignment)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>body{background:var(--bg)}.container{padding:24px}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>English — Grammar & Vocabulary (10 Questions)</h1>
+    <p>Complete the tasks below.</p>
+    <button onclick="window.print()" class="btn">Print</button>
+    <a href="../index.html" class="btn">Back</a>
+    <ol id="questions"></ol>
+  </div>
+<script>
+const subjectId = 'english', topicId = 'grammar'
+function makeQuestion(subjectId, topicId, index){
+  const defaults = [
+    'Identify the verb in the sentence.',
+    'Write the plural form of a given noun.',
+    'Choose the correct tense for the sentence.',
+    'Replace the underlined word with a synonym.'
+  ]
+  return defaults[index % defaults.length]
+}
+const ol = document.getElementById('questions')
+for(let i=0;i<10;i++){ const li = document.createElement('li'); li.textContent = makeQuestion(subjectId, topicId, i); ol.appendChild(li) }
+</script>
+</body>
+</html>

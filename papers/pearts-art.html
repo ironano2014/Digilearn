@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PE & Arts — Drawing & Colour (Assignment)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>body{background:var(--bg)}.container{padding:24px}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>PE & Arts — Drawing & Colour (10 Questions)</h1>
+    <p>Drawing prompts and colour-mixing tasks.</p>
+    <button onclick="window.print()" class="btn">Print</button>
+    <a href="../index.html" class="btn">Back</a>
+    <ol id="questions"></ol>
+  </div>
+<script>
+const subjectId = 'pearts', topicId = 'art'
+function makeQuestion(subjectId, topicId, index){
+  const prompts = [
+    'Draw your house and colour it.',
+    'Mix red and blue — what colour do you get?',
+    'Draw an animal and label its parts.'
+  ]
+  return prompts[index % prompts.length]
+}
+const ol = document.getElementById('questions')
+for(let i=0;i<10;i++){ const li = document.createElement('li'); li.textContent = makeQuestion(subjectId, topicId, i); ol.appendChild(li) }
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Social Science — Local History (Assignment)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>body{background:var(--bg)}.container{padding:24px}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Social Science — Local History (10 Questions)</h1>
+    <p>Questions about local traditions and history.</p>
+    <button onclick="window.print()" class="btn">Print</button>
+    <a href="../index.html" class="btn">Back</a>
+    <ol id="questions"></ol>
+  </div>
+<script>
+const subjectId = 'social', topicId = 'history'
+function makeQuestion(subjectId, topicId, index){
+  const prompts = [
+    'Describe a local custom.',
+    'Who are important historical figures in your community?',
+    'Write about a traditional event.'
+  ]
+  return prompts[index % prompts.length]
+}
+const ol = document.getElementById('questions')
+for(let i=0;i<10;i++){ const li = document.createElement('li'); li.textContent = makeQuestion(subjectId, topicId, i); ol.appendChild(li) }
+</script>
+</body>
+</html>

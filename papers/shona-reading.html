@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shona — Reading Comprehension (Assignment)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>body{background:var(--bg)}.container{padding:24px}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Shona — Reading Comprehension (10 Questions)</h1>
+    <p>Read the short passage and answer the questions.</p>
+    <button onclick="window.print()" class="btn">Print</button>
+    <a href="../index.html" class="btn">Back</a>
+    <ol id="questions"></ol>
+  </div>
+<script>
+const subjectId = 'shona', topicId = 'reading'
+function makeQuestion(subjectId, topicId, index){
+  const qmap = {
+    reading: [
+      'Verenga chidimbu chipfupi ugozopindura mibvunzo:',
+      'Tsanangura pfungwa huru yenyaya.',
+      'Nyora mazwi matatu asiri akajairika munyaya.',
+      'Nyorazve mutsara uchipfupisa.',
+      'Nyorai mibvunzo miviri kubva munyaya.',
+      'Ratidza manzwiro evatambi.',
+      'Sanganisa chiito chimwe kubva munyaya nemutauro.',
+      'Nyora chikonzero chemusoro wenyaya.',
+      'Gadzirisa mutsara une chikanganiso.',
+      'Nyora chinhu chinonakidza pamusoro penyaya.'
+    ]
+  }
+  const list = qmap[topicId] || qmap['reading']
+  return list[index % list.length]
+}
+const ol = document.getElementById('questions')
+for(let i=0;i<10;i++){ const li = document.createElement('li'); li.textContent = makeQuestion(subjectId, topicId, i); ol.appendChild(li) }
+</script>
+</body>
+</html>

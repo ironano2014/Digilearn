@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shona — Nyaudzosingwi (Assignment)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>body{background:var(--bg)}.container{padding:24px}</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Shona — Nyaudzosingwi (10 Questions)</h1>
+    <p>Source: HBC primary-level sample paper.</p>
+    <button onclick="window.print()" class="btn">Print</button>
+    <a href="../index.html" class="btn">Back</a>
+    <ol id="questions"></ol>
+  </div>
+<script>
+const subjectId = 'shona', topicId = 'nyaudzosingwi'
+function makeQuestion(subjectId, topicId, index){
+  const qmap = {
+    nyaudzosingwi: [
+      'Nyaudzosingwi: Nyora rwiyo rwekurangarira rwevana.',
+      'Tsanangura chinangwa chenyaudzosingwi.',
+      'Nyora mimwe mitsetse yenyaudzosingwi.',
+      'Rondedzera manzwi anonyanya kushandiswa.',
+      'Nyora mutsara une rudo rwenyaudzosingwi.',
+      'Shandurai chirevo chenyaya yenyaudzosingwi.',
+      'Nyora mashoko anokurudzira vana.',
+      'Tsanangura nhoroondo pfupi yenyaya iyi.',
+      'Gadzira mubvunzo wemwana pamusoro penyaya.',
+      'Sanganisa nyaudzosingwi muhurukuro dzechikoro.'
+    ]
+  }
+  const list = qmap[topicId] || qmap['nyaudzosingwi']
+  return list[index % list.length]
+}
+const ol = document.getElementById('questions')
+for(let i=0;i<10;i++){ const li = document.createElement('li'); li.textContent = makeQuestion(subjectId, topicId, i); ol.appendChild(li) }
+</script>
+</body>
+</html>
