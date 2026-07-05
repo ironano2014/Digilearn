@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DIGILEARN — Smart Learning by achakajnr</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #cfbbe2 50%, #000000 100%);
+      padding: 4rem 2rem;
+      border-radius: 20px;
+      color: rgb(0, 0, 0);
+      text-align: center;
+      margin-top: 2rem;
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+    } 
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 1rem 0;
+      text-shadow: 0 2px 10px rgba(245, 245, 245, 0.2);
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .hero p.section-intro {
+      font-size: 1.2rem;
+      margin: 1rem 0 2rem;
+      opacity: 0.95;
+      animation: slideDown 1s ease-out;
+    }
+
+    .welcome-container {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      margin: 3rem auto;
+      max-width: 600px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      animation: fadeInScale 0.6s ease-out;
+    } 
+
+    .welcome-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .welcome-header .emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: bounce 2s infinite;
+    }
+
+    .welcome-header h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-header p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0.5rem 0 0;
+    }
+
+    .username-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    #usernameInput {
+      padding: 1rem;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    #usernameInput:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-start {
+      padding: 1.2rem;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-start:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-start:active {
+      transform: translateY(-1px);
+    }
+
+    #userGreeting {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #a6ce4f 0%, #7fe238 100%);
+      border-radius: 15px;
+      margin: 2rem 0;
+    }
+
+    #userGreeting .user-welcome {
+      font-size: 1.5rem;
+      color: #1f2937;
+      margin: 0 0 1.5rem;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 1.8rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn.secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, #fff 0%, #f8faff 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">DIGILEARN</div>
+      <nav class="main-nav">
+        <a class="active" href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="library.html">Library</a>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="settings.html">Dashboard</a>
+      </nav>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <button id="themeToggle" class="btn" title="Toggle theme" style="padding:0.5rem 0.8rem;border-radius:8px;">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- WELCOME HERO -->
+    <section class="hero">
+      <h1>🌟 Welcome to DIGILEARN</h1>
+      <p class="section-intro">Your ultimate platform for interactive primary education</p>
+    </section>
+
+    <!-- USERNAME ENTRY -->
+    <div class="welcome-container">
+      <div id="usernameSection">
+        <div class="welcome-header">
+          <span class="emoji">👋</span>
+          <h2>Let's get started!</h2>
+          <p>What's your name, learner?</p>
+        </div>
+        <div class="username-form">
+          <input type="text" id="usernameInput" placeholder="Enter your full name" maxlength="50" autocomplete="off" />
+          <button class="btn-start" id="startButton" onclick="setUsername()">✨ Start Learning Now</button>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 1rem;">
+          Your username helps us personalize your learning experience!
+        </p>
+      </div>
+
+      <div id="userGreeting" style="display:none;">
+        <p class="user-welcome"><span id="userWelcomeName"></span>, Welcome Back! 🎉</p>
+        <p style="color: #1f2937; margin: 1rem 0;">You've earned <span id="welcomeStarCount" style="font-weight: 700; font-size: 1.2rem;">0</span> ⭐ stars so far!</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="learn.html">📚 Continue Learning</a>
+          <a class="btn secondary" href="library.html">📖 Open Library</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <section class="container" style="margin-top: 4rem;">
+      <h2 style="text-align: center; font-size: 2rem; margin-bottom: 1rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Why Choose DIGILEARN?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>Smart AI Tutor</h3>
+          <p>Get instant help from our intelligent AI companion that answers your learning questions 24/7.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Complete Curriculum</h3>
+          <p>Learn all primary subjects: English, Maths, Science, Shona, Social Studies, and PE & Arts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⭐</div>
+          <h3>Earn Rewards</h3>
+          <p>Answer questions correctly and earn stars! Track your progress and celebrate achievements.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Interactive Lessons</h3>
+          <p>Engage with interactive lessons, quizzes, and exercises designed for primary learners.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>Save Progress</h3>
+          <p>Your username and stars are saved automatically. Pick up where you left off anytime!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Accessible Anywhere</h3>
+          <p>Learn on any device, anywhere, anytime. DIGILEARN works offline and online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GETTING STARTED -->
+    <section class="container" style="margin-top: 4rem; text-align: center;">
+      <h2 style="font-size: 2rem; margin-bottom: 1rem;">Ready to Begin?</h2>
+      <p style="font-size: 1.1rem; color: var(--muted); margin-bottom: 2rem;">
+        Choose a subject and start learning with AI-powered guidance and interactive questions!
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;">
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 15px; color: white;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📚</div>
+          <h3 style="margin: 0; font-size: 1.1rem;">ChiShona</h3>
+          <p style="margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.9rem;">Dzidza tsumo, madimikira, uye kuverenga.</p>
+        </div>
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 15px; color: white;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📖</div>
+          <h3 style="margin: 0; font-size: 1.1rem;">English</h3>
+          <p style="margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.9rem;">Reading & Grammar</p>
+        </div>
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #4facfe, #00f2fe); border-radius: 15px; color: white;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔢</div>
+          <h3 style="margin: 0; font-size: 1.1rem;">Maths</h3>
+          <p style="margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.9rem;">Numbers & Operations</p>
+        </div>
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #43e97b, #38f9d7); border-radius: 15px; color: white;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔬</div>
+          <h3 style="margin: 0; font-size: 1.1rem;">Science & Tech</h3>
+          <p style="margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.9rem;">Nature & Technology</p>
+        </div>
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #fa709a, #fee140); border-radius: 15px; color: white;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏘️</div>
+          <h3 style="margin: 0; font-size: 1.1rem;">Social</h3>
+          <p style="margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.9rem;">Community & Culture</p>
+        </div>
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #30cfd0, #330867); border-radius: 15px; color: white;">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏃</div>
+          <h3 style="margin: 0; font-size: 1.1rem;">PE & Arts</h3>
+          <p style="margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.9rem;">Movement & Creativity</p>
+        </div>
+      </div>
+      <a class="btn primary" href="learn.html" style="display: inline-block; margin-top: 2rem; padding: 1rem 2rem; font-size: 1.1rem;">🚀 Go to Learning Hub</a>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="container" style="margin-top: 4rem; margin-bottom: 3rem;">
+      <h2 style="font-size: 2rem; text-align: center; margin-bottom: 2rem;">🏆 Your Achievements</h2>
+      <div id="achievementsContainer" style="
+        background: linear-gradient(135deg, #f5f7fa 0%, #f8faff 100%);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 2px solid rgba(102, 126, 234, 0.1);
+      "></div>
+    </section>
+
+    <!-- SUBSCRIBE SECTION -->
+    <section class="container" style="margin-top: 4rem; margin-bottom: 3rem;">
+      <div style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 3rem 2rem; border-radius: 20px; color: white; text-align: center;">
+        <h2 style="margin: 0 0 1rem; color: white;">Stay Connected</h2>
+        <p style="margin: 0 0 1.5rem; opacity: 0.95; max-width: 400px; margin-left: auto; margin-right: auto;">Subscribe to get updates on new lessons, features, and learning tips!</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <input id="subscribeEmail" type="email" placeholder="Enter your email" style="padding: 1rem; border-radius: 12px; border: none; min-width: 250px; font-size: 1rem;" />
+          <button id="subscribeButton" class="btn primary" style="background: white; color: var(--primary);">Subscribe</button>
+        </div>
+        <div id="subscribeStatus" style="margin-top: 1rem; font-size: 0.95rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© 2026 DIGILEARN — Learning Excellence Powered by the sky is limitles</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="ai.js"></script>
+  <script>
+    // Update welcome star count and keep username form if not yet set
+    window.addEventListener('DOMContentLoaded', () => {
+      loadUsername();
+      const stars = localStorage.getItem('digilearnStars') || '0';
+      const welcomeStarCount = document.getElementById('welcomeStarCount');
+      if (welcomeStarCount) {
+        welcomeStarCount.textContent = stars;
+      }
+    });
+  </script>
+
+  <!-- AI Tutor: Floating button and modal -->
+  <button id="openAiTutor" class="btn primary" style="position:fixed;right:20px;top:16px;border-radius:999px;padding:12px 14px;font-size:1rem;z-index:9999;">🤖 Ask AI Tutor</button>
+
+  <div id="aiChatModal" class="hidden" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;z-index:10000;"> 
+    <div id="aiBackdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);"></div>
+    <div id="aiPanel" role="dialog" aria-label="AI Tutor" style="width:100%;max-width:480px;margin:0 16px 24px;background:white;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25);display:flex;flex-direction:column;z-index:10001;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eee;background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="font-weight:700;">AI Tutor</div>
+          <select id="aiRole" style="border-radius:8px;padding:6px;border:none;font-weight:700;">
+            <option value="learner">Learner</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input id="contactPhone" type="tel" placeholder="Phone" style="padding:6px 8px;border-radius:8px;border:none;min-width:120px;" />
+          <button id="closeAi" style="background:transparent;border:none;color:white;font-size:1.1rem;cursor:pointer;">✖</button>
+        </div>
+      </div>
+      <div id="aiMessages" style="padding:12px;overflow:auto;max-height:340px;background:#fafafa;"> 
+        <!-- messages appended here -->
+      </div>
+      <div style="display:flex;padding:10px;border-top:1px solid #eee;gap:8px;">
+        <input id="aiInput" placeholder="Ask the tutor a question..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #ddd;" />
+        <button id="aiSend" class="btn primary" style="padding:10px 12px;">Send</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

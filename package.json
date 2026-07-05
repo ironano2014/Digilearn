@@ -1,0 +1,16 @@
+{
+  "name": "digilearn-mock-server",
+  "version": "1.0.0",
+  "description": "Mock AI server for local development",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DIGILEARN — Learn</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .learn-container {
+      display: grid;
+      grid-template-columns: 280px 1fr 320px;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .left-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .subject-box {
+      padding: 1.25rem;
+      background: rgb(230, 223, 223);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .subject-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+    }
+
+    .subject-box.active {
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .subject-icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .lesson-expanded {
+      background: linear-gradient(135deg, #fff 0%, #f8faff 100%);
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .lesson-header-expanded {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lesson-icon-large {
+      font-size: 3rem;
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      border-radius: 20px;
+      color: white;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .lesson-header-expanded h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .lesson-header-expanded p {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+    }
+
+    .questions-section {
+      margin-top: 2rem;
+    }
+
+    .questions-section h3 {
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mastery-progress {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .question-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .question-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(31, 77, 179, 0.1);
+    }
+
+    .question-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #ff6b9d, #a855f7);
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .question-options {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .question-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .question-option:hover {
+      background: #eef4ff;
+      border-color: var(--primary);
+    }
+
+    .question-option input[type="radio"] {
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+    }
+
+    .question-option.selected {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1));
+      border-color: var(--primary);
+    }
+
+    .submit-answer-btn {
+      margin-top: 1rem;
+      padding: 0.85rem 1.5rem;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .submit-answer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .answer-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .answer-feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      display: block;
+    }
+
+    .answer-feedback.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+      display: block;
+    }
+
+    .right-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .ai-companion {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      color: white;
+      box-shadow: var(--shadow-lg);
+      position: fixed;
+      top: 120px;
+      right: 2rem;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 150px);
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .ai-companion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ai-companion-header .ai-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: 0;
+    }
+
+    .ai-companion-header button {
+      padding: 0.5rem 0.85rem;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .ai-chat-container {
+      margin-top: 1rem;
+    }
+
+    .ai-head {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      animation: bounce 2s infinite;
+    }
+
+    .ai-chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 1rem;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-right: 0.5rem;
+    }
+
+    .ai-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-messages::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .ai-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+
+    .ai-message {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      max-width: 100%;
+      word-wrap: break-word;
+      animation: slideInRight 0.3s ease-out;
+    }
+
+    .ai-input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .ai-input-group input {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+    }
+
+    .ai-input-group input::placeholder {
+      color: var(--muted);
+    }
+
+    .ai-input-group input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+    }
+
+    .ai-input-group button {
+      padding: 0.6rem 1rem;
+      background: white;
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .ai-input-group button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .sidebar-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border: 2px solid var(--border);
+    }
+
+    .sidebar-card h4 {
+      margin: 0 0 1rem 0;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .user-profile {
+      text-align: center;
+    }
+
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      color: white;
+      margin: 0 auto 0.75rem;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .user-name {
+      font-weight: 700;
+      color: var(--text);
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    .star-badge {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .sidebar-button {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .sidebar-button.primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+    }
+
+    .sidebar-button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .sidebar-button.subscribe {
+      background: linear-gradient(135deg, #ff6b9d, #ff4757);
+      color: white;
+    }
+
+    .sidebar-button.subscribe:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
+    }
+
+    .sidebar-button.secondary {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .sidebar-button.secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: grid;
+      place-items: center;
+      z-index: 999;
+      padding: 1.5rem;
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      background: white;
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+    }
+
+    .modal h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .modal .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .modal input,
+    .modal textarea,
+    .modal select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .avatar-choice {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-alt);
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+      font-size: 1.25rem;
+    }
+
+    .avatar-choice.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(168,85,247,0.1));
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      margin-left: auto;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+
+    .teacher-status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+    }
+
+    .lessons-header {
+      margin-bottom: 2rem;
+    }
+
+    .lessons-header h2 {
+      font-size: 2rem;
+      color: var(--text);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .lessons-header p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .tabs-section {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.25rem;
+      border: 2px solid var(--border);
+      background: white;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      color: var(--muted);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border-color: transparent;
+    }
+
+    .lesson-content {
+      display: none;
+    }
+
+    .lesson-content.active {
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .learn-container {
+        grid-template-columns: 1fr 280px;
+      }
+
+      .left-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        height: auto;
+        position: static;
+        order: -1;
+        grid-column: 1 / -1;
+      }
+
+      .subject-box {
+        padding: 1rem;
+        font-size: 0.85rem;
+      }
+
+      .subject-icon {
+        font-size: 1.25rem;
+      }
+
+      .ai-companion {
+        position: static;
+        width: 100%;
+        max-height: none;
+        right: auto;
+        top: auto;
+        overflow: visible;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .learn-container {
+        grid-template-columns: 1fr;
+      }
+
+      .left-sidebar {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="icons/icon-192.svg" alt="DIGILEARN logo" class="logo-img" />
+        <span>DIGILEARN BY ACHAKAJNR</span>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="learn.html">Learn</a>
+        <a href="library.html">Library</a>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="settings.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding:2rem 0;">
+    <div class="learn-container">
+      <!-- LEFT SIDEBAR - SUBJECTS -->
+      <div class="left-sidebar" id="subjectsContainer">
+        <!-- Subject boxes will be generated here -->
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-content">
+        <div class="lessons-header">
+          <h2>📚 Learn with DIGILEARN</h2>
+          <p>Select a subject from the left and answer 20 questions to master each topic. Earn stars for every correct answer!</p>
+        </div>
+
+        <!-- LESSON CONTENT -->
+        <div id="lessonsContainer">
+          <!-- Lesson content will be generated here -->
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="right-sidebar">
+        <!-- AI COMPANION - FUNCTIONAL CHAT -->
+        <div class="ai-companion" id="aiCompanion">
+          <div class="ai-companion-header">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <div class="ai-head">🤖</div>
+              <div class="ai-title">
+                <h3 style="margin: 0; font-size: 1.1rem;">DIGILEARN AI</h3>
+                <span style="font-size: 0.85rem; color: rgba(255,255,255,0.9);">Ask your question below and I will respond.</span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-chat-container" id="aiChatContainer">
+            <div class="ai-messages" id="aiMessages">
+              <div class="ai-message">Type your request and the AI will respond here.</div>
+            </div>
+            <div class="ai-input-group">
+              <input type="text" id="aiInput" placeholder="Ask me anything..." />
+              <button onclick="sendAIMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- USER PROFILE -->
+        <div class="sidebar-card user-profile">
+          <h4>Your Profile</h4>
+          <div class="user-avatar" id="sidebarUserAvatar">👤</div>
+          <div class="user-name" id="sidebarUserName">Loading...</div>
+          <div class="star-badge" id="sidebarStarCount">⭐ 0 Stars</div>
+          <div id="accountTier" style="margin-top:0.75rem;font-size:0.95rem;color:var(--muted);">Free Learner</div>
+          <button class="sidebar-button secondary" style="margin-top:0.75rem;" onclick="openProfileModal()">Edit Profile</button>
+          <button class="sidebar-button primary" style="margin-top:0.5rem;" onclick="upgradeAccount()">Upgrade</button>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div class="sidebar-card">
+          <h4>🏆 Leaderboard</h4>
+          <div id="leaderboardList">
+            <div class="leaderboard-item"><span>Loading top learners...</span></div>
+          </div>
+          <button class="sidebar-button secondary" style="margin-top:0.75rem;" onclick="openLeaderboardModal()">View Full Leaderboard</button>
+        </div>
+
+        <!-- LEARNER - TEACHER CONNECT -->
+        <div class="sidebar-card">
+          <h4>🤝 Learner to Teacher</h4>
+          <p style="margin:0.5rem 0 1rem 0; color: var(--muted); font-size:0.95rem;">Connect with teachers using text, voice, or video guides.</p>
+          <button class="sidebar-button primary" onclick="openTeacherModal()">Text Tutor</button>
+          <button class="sidebar-button secondary" style="margin-top:0.65rem;" onclick="openVoiceCall()">Request Voice</button>
+          <button class="sidebar-button secondary" style="margin-top:0.65rem;" onclick="openVideoCall()">Request Video</button>
+          <div class="teacher-status">Prefer teacher help? Request a session and upgrade for full access.</div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="sidebar-card">
+          <h4>Quick Access</h4>
+          <button class="sidebar-button primary" onclick="window.location.href='library.html'">📖 View Library</button>
+          <button class="sidebar-button secondary" onclick="scrollToQuestions()">🎯 Start Quiz</button>
+        </div>
+
+        <!-- SUBSCRIBE BOX -->
+        <div class="sidebar-card" style="background: linear-gradient(135deg, #51cf66, #10b981); border: none; color: white;">
+          <h4 style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">🔔 Stay Updated</h4>
+          <p style="color: white; margin: 0.75rem 0; font-size: 0.9rem;">Get new lessons and updates delivered to your inbox!</p>
+          <input type="email" id="subscribeEmail" placeholder="Your email" style="width: 100%; padding: 0.75rem; border: none; border-radius: 8px; margin: 0.75rem 0; font-size: 0.9rem;" />
+          <button class="sidebar-button subscribe" onclick="subscribeUser()" style="background: linear-gradient(135deg, #ff6b9d, #ff4757); margin-top: 0.5rem;">Subscribe Now</button>
+          <p id="subscribeMsg" style="margin: 0.75rem 0 0; font-size: 0.8rem; text-align: center;"></p>
+        </div>
+
+        <!-- STUDY TIPS -->
+        <div class="sidebar-card">
+          <h4>💡 Study Tips</h4>
+          <ul style="margin: 0; padding-left: 1.25rem; color: var(--muted); font-size: 0.9rem; line-height: 1.6;">
+            <li>Practice daily for best results</li>
+            <li>Use the library for textbooks</li>
+            <li>Review wrong answers</li>
+            <li>Aim for 10+ stars daily!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <h3>Edit Your Profile</h3>
+        <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <p>Choose a name and avatar to personalize your learning experience.</p>
+      <input type="text" id="profileNameInput" placeholder="Enter your name" />
+      <div class="avatar-picker">
+        <button type="button" class="avatar-choice" id="avatar-choice-1" onclick="selectAvatar('👤')">👤</button>
+        <button type="button" class="avatar-choice" id="avatar-choice-2" onclick="selectAvatar('🧑')">🧑</button>
+        <button type="button" class="avatar-choice" id="avatar-choice-3" onclick="selectAvatar('🧑‍💻')">🧑‍💻</button>
+        <button type="button" class="avatar-choice" id="avatar-choice-4" onclick="selectAvatar('🧑‍🏫')">🧑‍🏫</button>
+      </div>
+      <div class="modal-actions">
+        <button class="sidebar-button primary" onclick="saveProfile()">Save Profile</button>
+        <button class="sidebar-button secondary" onclick="closeModal('profileModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER CONNECT MODAL -->
+  <div id="teacherModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <h3>Learner & Teacher Chat</h3>
+        <button class="modal-close" onclick="closeModal('teacherModal')">✕</button>
+      </div>
+      <div id="teacherChatLog" style="height:220px; overflow-y:auto; border:2px solid var(--border); border-radius:12px; padding:1rem; background:var(--surface-alt);"></div>
+      <textarea id="teacherChatInput" placeholder="Ask your teacher a question..." rows="3"></textarea>
+      <div class="modal-actions">
+        <button class="sidebar-button primary" onclick="sendTeacherMessage()">Send Text</button>
+        <button class="sidebar-button secondary" onclick="openVoiceCall()">Voice Call</button>
+        <button class="sidebar-button secondary" onclick="openVideoCall()">Video Call</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD MODAL -->
+  <div id="leaderboardModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <h3>All-Time Leaderboard</h3>
+        <button class="modal-close" onclick="closeModal('leaderboardModal')">✕</button>
+      </div>
+      <div id="leaderboardModalList"></div>
+      <div class="modal-actions">
+        <button class="sidebar-button secondary" onclick="closeModal('leaderboardModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAR REWARD POPUP -->
+  <div id="starReward" class="star-reward" style="display:none;">
+    <h3>🎉 Correct Answer!</h3>
+    <div class="star-display">⭐⭐⭐</div>
+    <div class="lesson-complete-box">
+      You earned 3 stars!
+    </div>
+    <button class="btn primary" onclick="closeStar()" style="width:100%;margin-top:1rem;">Continue</button>
+  </div>
+
+  <footer class="footer container">
+    <p>© 2026 DIGILEARN  by achakajnr— Learn with confidence and earn amazing rewards!</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const MASTERING_QUESTION_COUNT = 20;
+    const answeredCorrect = new Set();
+
+    function buildMasteryQuestionSet(baseQuestions, count) {
+      const questions = [];
+      const sourceCount = baseQuestions.length;
+      for (let i = 0; i < count; i += 1) {
+        const source = baseQuestions[i % sourceCount];
+        questions.push({
+          ...source,
+          displayIndex: i,
+        });
+      }
+      return questions;
+    }
+
+    function updateMasteryProgress(lessonId) {
+      const count = Array.from(answeredCorrect).filter(id => id.startsWith(`${lessonId}-`)).length;
+      const progressEl = document.getElementById(`progress-${lessonId}`);
+      if (progressEl) {
+        if (count >= MASTERING_QUESTION_COUNT) {
+          progressEl.textContent = `✅ Topic mastered! ${MASTERING_QUESTION_COUNT} / ${MASTERING_QUESTION_COUNT} correct`;
+        } else {
+          progressEl.textContent = `Mastery progress: ${count} / ${MASTERING_QUESTION_COUNT} correct`;
+        }
+      }
+    }
+
+    function getStarCount() {
+      return parseInt(localStorage.getItem('digilearnStars') || '0', 10);
+    }
+
+    function addStars(count) {
+      const total = getStarCount() + count;
+      localStorage.setItem('digilearnStars', total);
+      updateStarDisplay();
+    }
+
+    function updateStarDisplay() {
+      document.getElementById('sidebarStarCount').textContent = `⭐ ${getStarCount()} Stars`;
+    }
+
+    function getUsername() {
+      return localStorage.getItem('digilearnUsername') || 'digilearn';
+    }
+
+    function getAvatar() {
+      return localStorage.getItem('digilearnAvatar') || '👤';
+    }
+
+    function getAccountTier() {
+      return localStorage.getItem('digilearnAccountTier') || 'Free Learner';
+    }
+
+    function setAccountTier(tier) {
+      localStorage.setItem('digilearnAccountTier', tier);
+      document.getElementById('accountTier').textContent = tier;
+    }
+
+    function updateProfileDisplay() {
+      document.getElementById('sidebarUserName').textContent = getUsername();
+      document.getElementById('sidebarUserAvatar').textContent = getAvatar();
+      document.getElementById('accountTier').textContent = getAccountTier();
+    }
+
+    function appendAIMessage(sender, text) {
+      const messages = document.getElementById('aiMessages');
+      const messageEl = document.createElement('div');
+      messageEl.className = 'ai-message';
+      messageEl.innerHTML = `<strong>${sender}:</strong> ${text}`;
+      messages.appendChild(messageEl);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function sendAIMessage() {
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendAIMessage(getUsername(), text);
+      input.value = '';
+
+      const responsePlaceholder = document.createElement('div');
+      responsePlaceholder.className = 'ai-message';
+      responsePlaceholder.innerHTML = `<strong>DIGILEARN AI:</strong> Thinking...`;
+      document.getElementById('aiMessages').appendChild(responsePlaceholder);
+      document.getElementById('aiMessages').scrollTop = document.getElementById('aiMessages').scrollHeight;
+
+      try {
+        const res = await fetch('/api/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, role: 'learner' })
+        });
+
+        const data = await res.json();
+        const reply = data.reply || 'Sorry, I could not get a response. Please try again.';
+        responsePlaceholder.innerHTML = `<strong>DIGILEARN AI:</strong> ${reply}`;
+      } catch (error) {
+        responsePlaceholder.innerHTML = `<strong>DIGILEARN AI:</strong> I am having trouble reaching the tutor right now. Please try again later.`;
+        console.error('AI request failed:', error);
+      }
+
+      document.getElementById('aiMessages').scrollTop = document.getElementById('aiMessages').scrollHeight;
+    }
+
+    function loadLeaderboard() {
+      const stored = JSON.parse(localStorage.getItem('digilearnLeaderboard') || '[]');
+      const defaultLeaderboard = [
+        { name: 'Ano', stars: 120 },
+        { name: 'Tendai', stars: 95 },
+        { name: 'Zuri', stars: 80 }
+      ];
+      const currentList = stored.length ? stored : defaultLeaderboard;
+      const existing = currentList.find(item => item.name === getUsername());
+      if (existing) {
+        existing.stars = getStarCount();
+      } else {
+        currentList.push({ name: getUsername(), stars: getStarCount() });
+      }
+      currentList.sort((a, b) => b.stars - a.stars);
+      localStorage.setItem('digilearnLeaderboard', JSON.stringify(currentList));
+      return currentList.slice(0, 10);
+    }
+
+    function updateLeaderboardDisplay() {
+      const leaderboard = loadLeaderboard();
+      const list = document.getElementById('leaderboardList');
+      list.innerHTML = leaderboard.map((item, idx) => `
+        <div class="leaderboard-item">
+          <span>${idx + 1}. ${item.name}</span>
+          <strong>⭐ ${item.stars}</strong>
+        </div>
+      `).join('');
+    }
+
+    function renderLeaderboardModal() {
+      const leaderboard = loadLeaderboard();
+      const modalList = document.getElementById('leaderboardModalList');
+      modalList.innerHTML = leaderboard.map((item, idx) => `
+        <div class="leaderboard-item">
+          <span>${idx + 1}. ${item.name}</span>
+          <strong>⭐ ${item.stars}</strong>
+        </div>
+      `).join('');
+    }
+
+    function showStarReward() {
+      document.getElementById('starReward').style.display = 'block';
+      updateLeaderboardDisplay();
+    }
+
+    function closeStar() {
+      document.getElementById('starReward').style.display = 'none';
+    }
+
+    function openProfileModal() {
+      document.getElementById('profileNameInput').value = getUsername();
+      selectAvatar(getAvatar());
+      document.getElementById('profileModal').style.display = 'grid';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('profileNameInput').value.trim() || 'digilearn';
+      localStorage.setItem('digilearnUsername', name);
+      localStorage.setItem('digilearnAvatar', getAvatar());
+      updateProfileDisplay();
+      updateLeaderboardDisplay();
+      closeModal('profileModal');
+    }
+
+    function selectAvatar(avatar) {
+      localStorage.setItem('digilearnAvatar', avatar);
+      updateProfileDisplay();
+      document.querySelectorAll('.avatar-choice').forEach(choice => {
+        choice.classList.toggle('selected', choice.textContent === avatar);
+      });
+    }
+
+    function openTeacherModal() {
+      document.getElementById('teacherModal').style.display = 'grid';
+      renderTeacherChat();
+    }
+
+    function renderTeacherChat() {
+      const chatLog = JSON.parse(localStorage.getItem('digilearnTeacherChat') || '[]');
+      const chatContainer = document.getElementById('teacherChatLog');
+      chatContainer.innerHTML = chatLog.map(message => `
+        <div style="margin-bottom:0.75rem;">
+          <strong>${message.sender}:</strong>
+          <p style="margin:0.25rem 0 0 0;">${message.text}</p>
+        </div>
+      `).join('');
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function sendTeacherMessage() {
+      const input = document.getElementById('teacherChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const chatLog = JSON.parse(localStorage.getItem('digilearnTeacherChat') || '[]');
+      chatLog.push({ sender: getUsername(), text });
+      chatLog.push({ sender: 'Teacher', text: 'Thanks for your question! A teacher will respond with helpful tips shortly.' });
+      localStorage.setItem('digilearnTeacherChat', JSON.stringify(chatLog));
+      input.value = '';
+      renderTeacherChat();
+    }
+
+    function openVoiceCall() {
+      alert('Voice call request sent! A teacher will connect with you shortly via the supported platform.');
+    }
+
+    function openVideoCall() {
+      alert('Video call request sent! A teacher will connect with you shortly via the supported platform.');
+    }
+
+    function openLeaderboardModal() {
+      renderLeaderboardModal();
+      document.getElementById('leaderboardModal').style.display = 'grid';
+    }
+
+    function upgradeAccount() {
+      const currentTier = getAccountTier();
+      if (currentTier === 'Premium Learner') {
+        alert('You already have the premium learner upgrade.');
+        return;
+      }
+      localStorage.setItem('digilearnAccountTier', 'Premium Learner');
+      updateProfileDisplay();
+      alert('Upgrade successful! You now have Premium Learner access for advanced teacher features.');
+    }
+
+    function subjectSlug(subject) {
+      return subject.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    // Questions database with comprehension and other types
+    const questionsDb = {
+      'english-reading': {
+        title: 'Reading Comprehension',
+        icon: '📖',
+        questions: [
+          { q: 'What is the main idea of the passage?', a: 'Understanding the central theme', options: ['Understanding the central theme', 'Finding difficult words', 'Counting sentences', 'Learning grammar'], correct: 0 },
+          { q: 'Which word best describes the character?', a: 'Brave', options: ['Brave', 'Lazy', 'Angry', 'Quiet'], correct: 0 },
+          { q: 'What happened at the beginning of the story?', a: 'The character found something', options: ['The character found something', 'The character got lost', 'The character was sleeping', 'The character was eating'], correct: 0 },
+          { q: 'Why did the character make that decision?', a: 'To help others', options: ['To help others', 'To have fun', 'To get money', 'To be alone'], correct: 0 },
+          { q: 'What can we learn from this passage?', a: 'Kindness is important', options: ['Kindness is important', 'Money is everything', 'We should be alone', 'Hard work is bad'], correct: 0 }
+        ]
+      },
+      'english-grammar': {
+        title: 'Grammar & Vocabulary',
+        icon: '✍️',
+        questions: [
+          { q: 'Which sentence is correct?', a: 'She goes to school every day', options: ['She go to school every day', 'She goes to school every day', 'She going to school every day', 'She gone to school every day'], correct: 1 },
+          { q: 'What is the past tense of "play"?', a: 'played', options: ['play', 'plays', 'played', 'playing'], correct: 2 },
+          { q: 'Choose the correct word: "There ___ many books in the library."', a: 'are', options: ['is', 'are', 'am', 'be'], correct: 1 },
+          { q: 'Which word is a noun?', a: 'happiness', options: ['beautiful', 'run', 'happiness', 'quickly'], correct: 2 },
+          { q: 'What is the plural of "child"?', a: 'children', options: ['childs', 'childes', 'children', 'child'], correct: 2 }
+        ]
+      },
+      'maths-counting': {
+        title: 'Counting & Numbers',
+        icon: '🔢',
+        questions: [
+          { q: 'How many apples are there if you have 5 + 3?', a: '8', options: ['6', '7', '8', '9'], correct: 2 },
+          { q: 'What number comes after 9?', a: '10', options: ['8', '9', '10', '11'], correct: 2 },
+          { q: 'If you have 12 pencils and lose 2, how many do you have?', a: '10', options: ['10', '11', '12', '13'], correct: 0 },
+          { q: 'Count: 2, 4, 6, ___. What is the next number?', a: '8', options: ['7', '8', '9', '10'], correct: 1 },
+          { q: 'How many sides does a square have?', a: '4', options: ['3', '4', '5', '6'], correct: 1 }
+        ]
+      },
+      'maths-addition': {
+        title: 'Addition & Subtraction',
+        icon: '➕',
+        questions: [
+          { q: '10 + 5 = ?', a: '15', options: ['14', '15', '16', '17'], correct: 1 },
+          { q: '20 - 8 = ?', a: '12', options: ['10', '11', '12', '13'], correct: 2 },
+          { q: '15 + 15 = ?', a: '30', options: ['28', '29', '30', '31'], correct: 2 },
+          { q: '25 - 10 = ?', a: '15', options: ['13', '14', '15', '16'], correct: 2 },
+          { q: '7 + 8 = ?', a: '15', options: ['14', '15', '16', '17'], correct: 1 }
+        ]
+      },
+      'science-plants': {
+        title: 'Plants & Growth',
+        icon: '🌱',
+        questions: [
+          { q: 'What do plants need to grow?', a: 'Water, sunlight, and soil', options: ['Only water', 'Water, sunlight, and soil', 'Only sunlight', 'Only air'], correct: 1 },
+          { q: 'Where do plants get energy from?', a: 'The sun', options: ['The moon', 'The sun', 'The stars', 'The wind'], correct: 1 },
+          { q: 'What is the green part of the plant called?', a: 'Leaves', options: ['Roots', 'Leaves', 'Stem', 'Flower'], correct: 1 },
+          { q: 'What do roots do?', a: 'Absorb water and nutrients', options: ['Make food', 'Absorb water and nutrients', 'Make flowers', 'Catch sunlight'], correct: 1 },
+          { q: 'How do plants reproduce?', a: 'Through seeds', options: ['By moving', 'Through seeds', 'By eating', 'By sleeping'], correct: 1 }
+        ]
+      },
+      'science-machines': {
+        title: 'Simple Machines',
+        icon: '⚙️',
+        questions: [
+          { q: 'What is a simple machine?', a: 'A tool that makes work easier', options: ['A toy', 'A tool that makes work easier', 'A computer', 'A car'], correct: 1 },
+          { q: 'Which is a simple machine?', a: 'A lever', options: ['A book', 'A lever', 'A balloon', 'A ball'], correct: 1 },
+          { q: 'What does a pulley do?', a: 'Changes the direction of a force', options: ['Makes noise', 'Changes the direction of a force', 'Spins only', 'Glows'], correct: 1 },
+          { q: 'A ramp is also called...', a: 'An inclined plane', options: ['A ladder', 'An inclined plane', 'A wheel', 'A screw'], correct: 1 },
+          { q: 'Which machine helps us lift heavy objects?', a: 'A lever', options: ['A rope', 'A lever', 'A pencil', 'A book'], correct: 1 }
+        ]
+      },
+      'shona-tsumo': {
+        title: 'Tsumo',
+        icon: '💬',
+        questions: [
+          { q: 'Tsumo ndichii?', a: 'Mutsara mupfupi une njere', options: ['Rwiyo', 'Mutsara mupfupi une njere', 'Nyaya', 'Rwiyo rwemutauro'], correct: 1 },
+          { q: 'Tsumo dzinotidzidzisa...', a: 'Dzidzo dzakakosha muupenyu', options: ['Kurota', 'Dzidzo dzakakosha muupenyu', 'Kuita mimhanzi', 'Kutamba'], correct: 1 },
+          { q: 'Ndeipi tsika yeChiShona?', a: 'Kuremekedza vakuru', options: ['Kusashanda', 'Kuremekedza vakuru', 'Kutaura nemazvo', 'Kusaziva'], correct: 1 },
+          { q: 'Tsumo dzinotibatsira...', a: 'Kuziva tsika nemagariro', options: ['Kufara chete', 'Kuziva tsika nemagariro', 'Kuwana mari', 'Kurara zvakanaka'], correct: 1 },
+          { q: 'Tinofanira kubata sei vakuru vedu?', a: 'Nekuremekedza uye nehunyanzvi', options: ['Kuvasiya', 'Nekuremekedza uye nehunyanzvi', 'Kuvaseka', 'Kusavaremekedza'], correct: 1 }
+        ]
+      },
+      'social-community': {
+        title: 'Our Community',
+        icon: '🏘️',
+        questions: [
+          { q: 'What is a community?', a: 'A group of people living together', options: ['One person', 'A group of people living together', 'An animal', 'A machine'], correct: 1 },
+          { q: 'Who helps in the community?', a: 'Teachers, doctors, police', options: ['No one', 'Teachers, doctors, police', 'Only rich people', 'Nobody'], correct: 1 },
+          { q: 'What is important in a community?', a: 'Helping each other', options: ['Fighting', 'Helping each other', 'Ignoring others', 'Being selfish'], correct: 1 },
+          { q: 'How should we treat neighbors?', a: 'With kindness', options: ['With rudeness', 'With kindness', 'With anger', 'Ignore them'], correct: 1 },
+          { q: 'What brings a community together?', a: 'Cooperation and unity', options: ['Conflict', 'Cooperation and unity', 'Separation', 'Silence'], correct: 1 }
+        ]
+      },
+      'pearts-movement': {
+        title: 'Physical Activities',
+        icon: '🏃',
+        questions: [
+          { q: 'Why is exercise important?', a: 'Keeps us healthy and strong', options: ['Makes us tired', 'Keeps us healthy and strong', 'Wastes time', 'Makes us sad'], correct: 1 },
+          { q: 'What is a sport?', a: 'An organized physical activity', options: ['Sleeping', 'An organized physical activity', 'Eating', 'Reading'], correct: 1 },
+          { q: 'How often should we exercise?', a: 'Every day', options: ['Never', 'Every day', 'Once a year', 'Once a month'], correct: 1 },
+          { q: 'Which is a physical activity?', a: 'Running', options: ['Sleeping', 'Running', 'Reading', 'Watching TV'], correct: 1 },
+          { q: 'What does exercise do for your body?', a: 'Makes it stronger', options: ['Weakens it', 'Makes it stronger', 'Makes it tired', 'Hurts it'], correct: 1 }
+        ]
+      }
+    };
+
+    function renderSubjectsAndLessons() {
+      const subjects = {
+        'Shona': { icon: '📚', lessons: ['shona-tsumo'] },
+        'English': { icon: '📖', lessons: ['english-reading', 'english-grammar'] },
+        'Maths': { icon: '🔢', lessons: ['maths-counting', 'maths-addition'] },
+        'Science & Tech': { icon: '🔬', lessons: ['science-plants', 'science-machines'] },
+        'Social Science': { icon: '🏘️', lessons: ['social-community'] },
+        'PE & Arts': { icon: '🏃', lessons: ['pearts-movement'] }
+      };
+
+      let subjectsHtml = '';
+      let contentHtml = '';
+      let isFirst = true;
+
+      for (const [subject, data] of Object.entries(subjects)) {
+        subjectsHtml += `
+          <div class="subject-box ${isFirst ? 'active' : ''}" onclick="switchSubject('${subject}', this)">
+            <div class="subject-icon">${data.icon}</div>
+            <div>${subject}</div>
+          </div>
+        `;
+
+        contentHtml += `<div class="lesson-content ${isFirst ? 'active' : ''}" id="subject-${subject}">`;
+
+        data.lessons.forEach(lessonId => {
+          const lesson = questionsDb[lessonId];
+          if (lesson) {
+            const masteryQuestions = buildMasteryQuestionSet(lesson.questions, MASTERING_QUESTION_COUNT);
+            contentHtml += `
+              <div class="lesson-expanded">
+                <div class="lesson-header-expanded">
+                  <div class="lesson-icon-large">${lesson.icon}</div>
+                  <div>
+                    <h2>${lesson.title}</h2>
+                    <p>${MASTERING_QUESTION_COUNT} questions to master this topic</p>
+                  </div>
+                </div>
+                <div class="mastery-progress" id="progress-${lessonId}">Mastery progress: 0 / ${MASTERING_QUESTION_COUNT} correct</div>
+
+                <div class="questions-section">
+                  <h3>❓ Test Your Knowledge</h3>
+                  ${masteryQuestions.map((q, idx) => `
+                    <div class="question-card">
+                      <div class="question-number">${idx + 1}</div>
+                      <div class="question-text">${q.q}</div>
+                      <div class="question-options" id="options-${lessonId}-${idx}">
+                        ${q.options.map((opt, oIdx) => `
+                          <label class="question-option">
+                            <input type="radio" name="question-${lessonId}-${idx}" value="${oIdx}" onchange="selectAnswer('${lessonId}-${idx}', this.value)">
+                            <span>${opt}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                      <button class="submit-answer-btn" onclick="submitAnswer('${lessonId}-${idx}', ${q.correct})">Check Answer</button>
+                      <div class="answer-feedback" id="feedback-${lessonId}-${idx}"></div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }
+        });
+
+        contentHtml += `</div>`;
+        isFirst = false;
+      }
+
+      document.getElementById('subjectsContainer').innerHTML = subjectsHtml;
+      document.getElementById('lessonsContainer').innerHTML = contentHtml;
+    }
+
+    function switchSubject(subject, clickedElement) {
+      document.querySelectorAll('.subject-box').forEach(box => box.classList.remove('active'));
+      if (clickedElement) {
+        clickedElement.classList.add('active');
+      } else {
+        const box = document.querySelector(`.subject-box[onclick*="${subject}"]`);
+        if (box) box.classList.add('active');
+      }
+      
+      document.querySelectorAll('.lesson-content').forEach(content => content.classList.remove('active'));
+      const targetSection = document.getElementById(`subject-${subject}`);
+      if (targetSection) targetSection.classList.add('active');
+      
+      // Scroll to content
+      setTimeout(() => {
+        document.querySelector('.lesson-expanded')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    function selectAnswer(qId, value) {
+      const options = document.querySelectorAll(`input[name="question-${qId}"]`);
+      options.forEach(opt => {
+        opt.parentElement.classList.toggle('selected', opt.value === value);
+      });
+    }
+
+    function submitAnswer(qId, correctIdx) {
+      const selected = document.querySelector(`input[name="question-${qId}"]:checked`);
+      const feedback = document.getElementById(`feedback-${qId}`);
+      
+      if (!selected) {
+        alert('Please select an answer!');
+        return;
+      }
+
+      const questionCard = selected.closest('.question-card');
+      const inputs = questionCard.querySelectorAll('input[type="radio"]');
+      const submitButton = questionCard.querySelector('.submit-answer-btn');
+
+      if (parseInt(selected.value, 10) === correctIdx) {
+        feedback.textContent = '✓ Correct! Great job! You earned 3 stars!';
+        feedback.classList.remove('incorrect');
+        feedback.classList.add('correct');
+        addStars(3);
+        showStarReward();
+
+        inputs.forEach(input => input.disabled = true);
+        if (submitButton) submitButton.disabled = true;
+        answeredCorrect.add(qId);
+        const lessonId = qId.split('-').slice(0, -1).join('-');
+        updateMasteryProgress(lessonId);
+      } else {
+        feedback.textContent = '✗ Incorrect. Try again!';
+        feedback.classList.remove('correct');
+        feedback.classList.add('incorrect');
+      }
+    }
+
+    function scrollToQuestions() {
+      document.querySelector('.questions-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function subscribeUser() {
+      const email = document.getElementById('subscribeEmail').value.trim();
+      const msg = document.getElementById('subscribeMsg');
+      
+      if (!email) {
+        msg.textContent = 'Please enter your email!';
+        msg.style.color = '#fee2e2';
+        return;
+      }
+
+      const subscribers = JSON.parse(localStorage.getItem('digilearnSubscribers') || '[]');
+      if (subscribers.includes(email)) {
+        msg.textContent = 'Already subscribed! 📧';
+        msg.style.color = '#d1fae5';
+      } else {
+        subscribers.push(email);
+        localStorage.setItem('digilearnSubscribers', JSON.stringify(subscribers));
+        msg.textContent = 'Subscribed! Check your email! 🎉';
+        msg.style.color = '#d1fae5';
+        document.getElementById('subscribeEmail').value = '';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProfileDisplay();
+      updateStarDisplay();
+      updateLeaderboardDisplay();
+      renderSubjectsAndLessons();
+    });
+  </script>
+</body>
+</html>
+
